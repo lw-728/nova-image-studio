@@ -1,8 +1,8 @@
 {
     "id": "/",
-    "name": "aikunAI Studio",
-    "short_name": "aikunAI Studio",
-    "description": "aikunAI Studio AI 视频/图像生成工作台",
+    "name": "aikunAI 图像工作台",
+    "short_name": "aikunAI 图像工作台",
+    "description": "aikunAI 图像工作台 · AI 视频/图像生成工作台",
     "start_url": "/",
     "display": "standalone",
     "display_override": ["window-controls-overlay", "standalone"],
