@@ -1,5 +1,6 @@
 const http = require('http');
 const net = require('net');
+const dns = require('dns');
 const { createHash, randomUUID, timingSafeEqual } = require('crypto');
 const { spawn } = require('child_process');
 const { validateGptImageMarkup } = require('./gpt-image-markup');
@@ -2264,9 +2265,111 @@ function ackTask(res, taskId) {
   sendJson(res, 200, { ok: true });
 }
 
+
+/** —— 通用同源媒体代理（任意公开上游返回的图片 URL 需要读字节时用；仅 http/https 公网地址） —— */
+function isPrivateIpAddress(ip) {
+  let addr = String(ip || '').trim().toLowerCase();
+  if (!addr) return true;
+  if (addr.startsWith('::ffff:')) addr = addr.slice(7);
+  if (net.isIPv4(addr)) {
+    const parts = addr.split('.').map(Number);
+    if (parts.length !== 4 || parts.some(n => !Number.isInteger(n) || n < 0 || n > 255)) return true;
+    const [a, b, c] = parts;
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 192 && b === 0 && (c === 0 || c === 2)) return true;
+    if (a === 198 && (b === 18 || b === 19)) return true;
+    return a >= 224;
+  }
+  if (net.isIPv6(addr)) {
+    if (addr === '::' || addr === '::1') return true;
+    if (addr.startsWith('fc') || addr.startsWith('fd')) return true;
+    if (/^fe[89ab]/.test(addr)) return true;
+    if (addr.startsWith('ff') || addr.startsWith('2001:db8')) return true;
+    return false;
+  }
+  return true;
+}
+
+async function assertPublicMediaUrl(rawUrl) {
+  let parsed;
+  try {
+    parsed = new URL(String(rawUrl || ''));
+  } catch {
+    throw createHttpError(400, 'MEDIA_PROXY_BAD_URL', 'url 参数不是合法地址');
+  }
+  if (!/^https?:$/.test(parsed.protocol)) throw createHttpError(400, 'MEDIA_PROXY_BAD_URL', '仅支持 http/https 地址');
+  if (parsed.username || parsed.password) throw createHttpError(400, 'MEDIA_PROXY_BAD_URL', '地址不能包含凭据');
+  const host = parsed.hostname.toLowerCase();
+  if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local')) {
+    throw createHttpError(403, 'MEDIA_PROXY_BLOCKED', '不允许代理内网地址');
+  }
+  let records;
+  try {
+    records = await dns.promises.lookup(host, { all: true, verbatim: true });
+  } catch {
+    throw createHttpError(502, 'MEDIA_PROXY_DNS_FAILED', '解析上游域名失败');
+  }
+  if (!records.length || records.some(r => isPrivateIpAddress(r.address))) {
+    throw createHttpError(403, 'MEDIA_PROXY_BLOCKED', '不允许代理内网地址');
+  }
+  return parsed;
+}
+
+async function handleGenericMediaProxy(req, res, searchParams) {
+  const raw = String(searchParams?.get('url') || '').trim();
+  if (!raw) throw createHttpError(400, 'MEDIA_PROXY_BAD_URL', '缺少 url 参数');
+  let target = await assertPublicMediaUrl(raw);
+  let upstream = null;
+  for (let hop = 0; hop < 4; hop++) {
+    upstream = await fetchWithTimeout(target.toString(), {
+      method: 'GET',
+      redirect: 'manual',
+      headers: {
+        'Accept': 'image/avif,image/webp,image/png,image/jpeg,image/*,*/*;q=0.8',
+        'User-Agent': 'nova-image-studio-media-proxy',
+      },
+    });
+    if ([301, 302, 303, 307, 308].includes(upstream.status)) {
+      const location = upstream.headers.get('location');
+      if (!location || hop === 3) throw createHttpError(502, 'MEDIA_PROXY_REDIRECT_FAILED', '上游重定向次数过多');
+      const nextUrl = new URL(location, target);
+      target = await assertPublicMediaUrl(nextUrl.toString());
+      continue;
+    }
+    break;
+  }
+  if (!upstream.ok) throw createHttpError(upstream.status === 404 ? 404 : 502, 'MEDIA_PROXY_UPSTREAM_ERROR', `上游返回 HTTP ${upstream.status}`);
+  const contentType = String(upstream.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+  if (!contentType.startsWith('image/') && contentType !== 'application/octet-stream') {
+    throw createHttpError(415, 'MEDIA_PROXY_NOT_IMAGE', '上游返回的不是图片');
+  }
+  const declaredLength = Number(upstream.headers.get('content-length') || 0);
+  if (declaredLength && declaredLength > 60 * 1024 * 1024) throw createHttpError(413, 'MEDIA_PROXY_TOO_LARGE', '图片超过 60MB 上限');
+  const buffer = Buffer.from(await upstream.arrayBuffer());
+  if (buffer.length > 60 * 1024 * 1024) throw createHttpError(413, 'MEDIA_PROXY_TOO_LARGE', '图片超过 60MB 上限');
+  let mime = contentType || 'application/octet-stream';
+  try { mime = detectImageMime(buffer, mime) || mime; } catch { /* ignore */ }
+  res.writeHead(200, {
+    'Content-Type': mime,
+    'Content-Length': buffer.length,
+    'Cache-Control': 'private, max-age=3600',
+    'X-Media-Proxy': 'node',
+  });
+  res.end(buffer);
+}
+
 async function handleApi(req, res, pathname, searchParams) {
   try {
     const apiPathname = pathname.replace(/\/+$/, '');
+
+    if (req.method === 'GET' && apiPathname === '/api/nova/media-proxy') {
+      await handleGenericMediaProxy(req, res, searchParams);
+      return true;
+    }
 
     if (req.method === 'GET' && apiPathname === '/api/nova/queue-status') {
       sendJson(res, 200, getQueueStats());

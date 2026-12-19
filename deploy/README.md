@@ -59,4 +59,5 @@ docker compose up -d --force-recreate
 - 前端 `frontend/src/lib/workspace-task-service.ts`：`URL:https://...` 结果不再自动塞进 IndexedDB，避免生成即触发整图下载。
 - 需要“读取图片字节”的操作（下载、复制、画布、GIF、Agent 参考图、手工缓存到本地）由 `frontend/src/lib/media-proxy.ts` 改走同源 `/media-proxy`，nginx 只允许 `*.ai728.cloud` 与 `api.aikun.chat`，并缓存 14 天 / 上限 512MB（`/var/cache/nginx/media_proxy`）。
 - 普通展示不经过 `/media-proxy`，因此不消耗本机出口流量与磁盘；上游链接若过期，浏览器本地缓存/已点“重新下载”的 IndexedDB 副本仍可显示。
+- 用户配置其它生图渠道且上游返回 URL 时：展示同样直连；需要读字节时，非白名单的外部地址自动改走 Node 通用代理 `/api/nova/media-proxy?url=...`（仅允许公网 http/https、DNS 校验拒绝内网/回环/元数据地址、仅图片、上限 60MB），不要求渠道域名进白名单。
 - 新增的环境变量：`NOVA_PASSTHROUGH_IMAGE_URLS`（布尔，默认 `false`，默认行为与上游一致）。
