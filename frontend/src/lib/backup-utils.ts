@@ -487,7 +487,7 @@ export async function exportAllData(onProgress?: ProgressCallback, options?: Exp
     files['metadata.json'] = jsonToU8({
         version: process.env.NEXT_PUBLIC_APP_VERSION || '0.0.0',
         exportDate: new Date().toISOString(),
-        appName: 'Nova Studio',
+        appName: 'aikunAI Studio',
         backupMode: includeImages ? 'full' : 'config',
     });
 

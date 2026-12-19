@@ -402,11 +402,11 @@ export function WorkspaceShell({ space = false, onUiModeChange }: { space?: bool
                   type="button"
                   onClick={promptGallery.handlePromptGalleryEntry}
                   className="flex items-center gap-2 px-2 pt-3 pb-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  aria-label="Nova Studio logo"
+                  aria-label="aikunAI Studio logo"
                 >
                   <img
                     src="/favicon.png"
-                    alt="Nova Studio"
+                    alt="aikunAI Studio"
                     className="h-8 w-8 shrink-0 rounded-lg object-cover ring-1 ring-border/60"
                   />
                   <div className="min-w-0">

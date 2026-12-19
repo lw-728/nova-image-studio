@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Nova Studio - AI 视频/图像生成器",
-    "description": "Nova Studio AI 视频/图像生成工作台"
+    "title": "aikunAI Studio",
+    "description": "aikunAI Studio AI 视频/图像生成工作台"
   },
   "common": {
-    "appName": "Nova Studio",
+    "appName": "aikunAI Studio",
     "appSubtitle": "批量 API 图像生成器",
     "cancel": "取消",
     "confirm": "确定",
@@ -76,7 +76,7 @@
     "exit": "退出宽屏"
   },
   "header": {
-    "logoAria": "Nova Studio logo",
+    "logoAria": "aikunAI Studio logo",
     "concurrency": "并发 {count}",
     "queued": "排队 {count}",
     "queuedMax": " (最大{max})",
@@ -85,7 +85,7 @@
     "settings": "设置"
   },
   "space": {
-    "welcome": "欢迎使用 Nova Studio {version}",
+    "welcome": "欢迎使用 aikunAI Studio {version}",
     "intro": "从「全部项目」继续你的对话、图片和视频。",
     "shared": "素材和设置已保留，随时可以切换界面。",
     "start": "开始体验新版",

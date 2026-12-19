@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Nova Studio - AI Video & Image Studio",
-    "description": "Nova Studio AI Video & Image Generation Workbench"
+    "title": "aikunAI Studio",
+    "description": "aikunAI Studio AI Video & Image Generation Workbench"
   },
   "common": {
-    "appName": "Nova Studio",
+    "appName": "aikunAI Studio",
     "appSubtitle": "Batch API Image Generator",
     "cancel": "Cancel",
     "confirm": "Confirm",
@@ -76,7 +76,7 @@
     "exit": "Exit Wide"
   },
   "header": {
-    "logoAria": "Nova Studio logo",
+    "logoAria": "aikunAI Studio logo",
     "concurrency": "Active {count}",
     "queued": "Queued {count}",
     "queuedMax": " (max {max})",
@@ -85,7 +85,7 @@
     "settings": "Settings"
   },
   "space": {
-    "welcome": "Welcome to Nova Studio {version}",
+    "welcome": "Welcome to aikunAI Studio {version}",
     "intro": "Find your chats, images and videos in All projects.",
     "shared": "Both layouts share your assets and settings. Switch anytime.",
     "start": "Try the new workspace",

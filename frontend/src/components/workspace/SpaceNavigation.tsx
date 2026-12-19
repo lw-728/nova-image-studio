@@ -66,7 +66,7 @@ export function SpaceNavigation({ active, queue, gallery, onNavigate, onGallery,
         <button type="button" className="space-brand" onClick={onGallery} aria-label={t('header.logoAria')}>
           <img className="size-8 rounded-lg ring-1 ring-border/60" src="/favicon.png" alt="" />
           <span className="flex min-w-0 flex-col items-start">
-            <span className="nova-brand">Nova Studio</span>
+            <span className="nova-brand">aikunAI Studio</span>
             <span className="mt-1 text-[11px] leading-snug text-muted-foreground">{t('space.subtitle')}</span>
           </span>
         </button>
@@ -96,7 +96,7 @@ export function SpaceNavigation({ active, queue, gallery, onNavigate, onGallery,
       </aside>
       <header className="space-top nova-shell-header">
         <button type="button" aria-label={t('header.logoAria')} className="flex shrink-0 items-center gap-2 font-semibold lg:hidden" onClick={onGallery}>
-          <img className="size-7 rounded-lg" src="/favicon.png" alt="" /><span className="space-brand-name">Nova Studio</span>
+          <img className="size-7 rounded-lg" src="/favicon.png" alt="" /><span className="space-brand-name">aikunAI Studio</span>
         </button>
         <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-1.5">
           {queue ? (

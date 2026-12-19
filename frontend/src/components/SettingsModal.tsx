@@ -652,17 +652,17 @@ export function SettingsModal({ isOpen, onClose, onApiKeyChange, initialTab = 'm
 
           <TabsContent value="about" className="min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4 mt-0">
             <div className="space-y-4 text-sm">
-              <h3 className="text-lg font-medium">Nova Studio <span className="text-xs text-muted-foreground font-normal">v{process.env.NEXT_PUBLIC_APP_VERSION}</span></h3>
+              <h3 className="text-lg font-medium">aikunAI Studio <span className="text-xs text-muted-foreground font-normal">v{process.env.NEXT_PUBLIC_APP_VERSION}</span></h3>
               <p className="text-sm text-muted-foreground">
                 {t('settings.aboutRepo')}
                 {' '}
                 <a
-                  href="https://github.com/tianjiangqiji/nova-image-studio"
+                  href="https://github.com/lw-728/nova-image-studio"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-primary hover:underline"
                 >
-                  tianjiangqiji/nova-image-studio <ExternalLink className="w-3 h-3" />
+                  lw-728/nova-image-studio <ExternalLink className="w-3 h-3" />
                 </a>
               </p>
 
