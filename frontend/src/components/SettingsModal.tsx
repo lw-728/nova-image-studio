@@ -143,7 +143,7 @@ function normalizeDefaults(
   };
 }
 
-export function SettingsModal({ isOpen, onClose, onApiKeyChange, initialTab = 'models', uiMode, onUiModeChange }: SettingsModalProps) {
+export function SettingsModal({ isOpen, onClose, onApiKeyChange, initialTab = 'models', uiMode }: SettingsModalProps) {
   const { locale, t } = useI18n();
   const space = uiMode === 'space';
   const tabClass = space ? 'nova-nav-item' : SETTINGS_TAB_CLASS;
@@ -464,20 +464,6 @@ export function SettingsModal({ isOpen, onClose, onApiKeyChange, initialTab = 'm
             {!space && <Settings className="w-5 h-5 text-muted-foreground" />}
             <DialogTitle className={space ? 'text-lg font-semibold' : undefined}>{t('settings.title')}</DialogTitle>
           </div>
-          {onUiModeChange && (
-            <div className={space ? 'space-settings-mode' : 'mt-1 flex items-center justify-between'}>
-              <span className="text-xs text-muted-foreground">{t('space.interface')}</span>
-              <div className="flex rounded-xl bg-muted p-1" role="group" aria-label={t('space.interface')}>
-                {(['space', 'classic'] as const).map(mode => (
-                  <button key={mode} type="button" aria-pressed={mode === uiMode} disabled={isBackupActive}
-                    onClick={() => onUiModeChange(mode)}
-                    className="flex-auto rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap text-muted-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm">
-                    {t(mode === 'space' ? 'space.modern' : 'space.classic')}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </DialogHeader>
 
         <Tabs value={tab} onValueChange={value => setTab(value as SettingsTab)} className={space ? 'contents' : 'min-h-0 flex-1 gap-0'}>
@@ -506,14 +492,6 @@ export function SettingsModal({ isOpen, onClose, onApiKeyChange, initialTab = 'm
 
           <TabsContent value="models" className="min-h-0 overflow-y-auto p-4 sm:p-6 mt-0 space-y-4">
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <a
-                href="https://mozhenzhen.com/go/nova-image-studio"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mr-auto max-w-full text-left text-xs font-normal leading-snug text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"
-              >
-                {t('provider.relayHint')}
-              </a>
               {providersLocked ? (
                 <span className="mr-auto inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-700 dark:text-amber-300">
                   <Lock className="w-3.5 h-3.5" />
@@ -687,23 +665,6 @@ export function SettingsModal({ isOpen, onClose, onApiKeyChange, initialTab = 'm
                   tianjiangqiji/nova-image-studio <ExternalLink className="w-3 h-3" />
                 </a>
               </p>
-
-              <section className="space-y-3 rounded-2xl border p-4">
-                <h4 className="font-semibold">{t('space.sponsors')}</h4>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {[
-                    ['88API', 'https://88api.net/register?aff=90gU'],
-                    [locale === 'zh-CN' ? 'Infistar 无限星河AI' : 'Infistar', 'https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link'],
-                    ['OrcaRouter', 'https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71'],
-                    [locale === 'zh-CN' ? '模真真 Mozhenzhen' : 'Mozhenzhen', 'https://mozhenzhen.com/go/nova-image-studio'],
-                  ].map(([name, url]) => (
-                    <a key={url} href={url} target="_blank" rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 rounded-xl bg-muted/60 px-3 py-2.5 hover:bg-muted">
-                      {name}<ExternalLink className="size-3.5 text-muted-foreground" />
-                    </a>
-                  ))}
-                </div>
-              </section>
 
               <details className="group rounded-lg bg-muted/50 p-3">
                 <summary className="flex cursor-pointer select-none items-center gap-2 font-medium">

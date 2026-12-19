@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import {
-  Bot, Film, FolderOpen, Frame, Grid2X2, Heart, ImageIcon, Images, LibraryBig,
+  Bot, Film, FolderOpen, Frame, Grid2X2, ImageIcon, Images, LibraryBig,
   MessageSquarePlus, Package, Plus, ScanSearch, Scissors, Settings, Sparkles, UserRound,
 } from 'lucide-react';
 import { LanguageToggle } from '@/components/LanguageToggle';
@@ -109,7 +109,6 @@ export function SpaceNavigation({ active, queue, gallery, onNavigate, onGallery,
           ) : <span className="hidden text-[11px] text-muted-foreground sm:inline">{t('header.queueUnknown')}</span>}
           <button type="button" aria-label={t('space.projects')} className="nova-icon-btn lg:!hidden" onClick={() => onNavigate('projects')}><FolderOpen size={16} /></button>
           <button type="button" aria-label={t('space.newChat')} className="nova-icon-btn lg:!hidden" onClick={onNew}><MessageSquarePlus size={16} /></button>
-          <button type="button" className="nova-icon-btn" title={t('space.sponsors')} aria-label={t('space.sponsors')} onClick={() => onSettings('about')}><Heart size={16} /></button>
           <button type="button" className="nova-icon-btn" title={t('space.plugins')} aria-label={t('space.plugins')} onClick={() => onSettings('plugins')}><Package size={16} /></button>
           <LanguageToggle className="nova-icon-btn" />
           <ThemeToggle space />

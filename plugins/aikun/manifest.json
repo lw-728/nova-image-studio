@@ -4,11 +4,17 @@
   "name": "aikunAI 网关",
   "version": "1.0.0",
   "kind": "provider",
-  "capabilities": ["text", "image"],
+  "capabilities": [
+    "text",
+    "image"
+  ],
   "description": "aikunAI 统一 API 网关，已预置 gpt-image 生图与 GPT 文本模型，填写 API Key 即可使用",
   "author": "aikunAI",
   "homepage": "https://api.aikun.chat",
-  "outputs": ["text", "image"],
+  "outputs": [
+    "text",
+    "image"
+  ],
   "credential": {
     "source": "client",
     "label": "API Key",
@@ -16,41 +22,148 @@
     "baseUrlEditable": false
   },
   "permissions": {
-    "hosts": ["api.aikun.chat"]
-  },
-  "sponsor": {
-    "badge": "官方",
-    "summary": "aikunAI 统一 API 网关，支持 GPT Image 系列生图模型与 GPT 文本模型，选中后仅需填写 API Key。",
-    "highlights": [
-      "预置 gpt-image-2 / 2.5 / 2.6 / 2.6-flare / 2.6-sunburst 生图模型",
-      "预置 GPT-5.6 / GPT-6 / GPT-6.2 系列文本模型",
-      "Base URL 已锁定为 https://api.aikun.chat"
-    ],
-    "links": [
-      { "label": "API 网关", "url": "https://api.aikun.chat" }
+    "hosts": [
+      "api.aikun.chat"
     ]
   },
   "provider": {
     "defaultKind": "openai-compatible",
     "listProtocol": "openai",
     "presetModels": [
-      { "modelId": "gpt-5.6-sol", "name": "GPT-5.6 Sol", "uses": ["text"], "textProtocol": "openai-responses" },
-      { "modelId": "gpt-6", "name": "GPT-6", "uses": ["text"], "textProtocol": "openai-responses" },
-      { "modelId": "gpt-6-astra", "name": "GPT-6 Astra", "uses": ["text"], "textProtocol": "openai-responses" },
-      { "modelId": "gpt-6-sol", "name": "GPT-6 Sol", "uses": ["text"], "textProtocol": "openai-responses" },
-      { "modelId": "gpt-6.1-sol", "name": "GPT-6.1 Sol", "uses": ["text"], "textProtocol": "openai-responses" },
-      { "modelId": "gpt-6.2-astra", "name": "GPT-6.2 Astra", "uses": ["text"], "textProtocol": "openai-responses" },
-      { "modelId": "gpt-6.2-sol", "name": "GPT-6.2 Sol", "uses": ["text"], "textProtocol": "openai-responses" },
-      { "modelId": "gpt-image-2", "name": "GPT Image 2", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true },
-      { "modelId": "gpt-image-2.5", "name": "GPT Image 2.5", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true },
-      { "modelId": "gpt-image-2.6", "name": "GPT Image 2.6", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true },
-      { "modelId": "gpt-image-2.6-flare", "name": "GPT Image 2.6 Flare", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true },
-      { "modelId": "gpt-image-2.6-sunburst", "name": "GPT Image 2.6 Sunburst", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true }
+      {
+        "modelId": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6",
+        "name": "GPT-6",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6.1-sol",
+        "name": "GPT-6.1 Sol",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6.2-astra",
+        "name": "GPT-6.2 Astra",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6.2-sol",
+        "name": "GPT-6.2 Sol",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-image-2",
+        "name": "GPT Image 2",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2.5",
+        "name": "GPT Image 2.5",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2.6",
+        "name": "GPT Image 2.6",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2.6-flare",
+        "name": "GPT Image 2.6 Flare",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2.6-sunburst",
+        "name": "GPT Image 2.6 Sunburst",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      }
     ],
     "modelRules": [
-      { "match": "(embedding|rerank|moderation|tts|whisper)", "ignore": true },
-      { "match": "^gpt-image-", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true },
-      { "match": "^gpt-", "uses": ["text"], "textProtocol": "openai-responses" }
+      {
+        "match": "(embedding|rerank|moderation|tts|whisper)",
+        "ignore": true
+      },
+      {
+        "match": "^gpt-image-",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "match": "^gpt-",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      }
     ]
   }
 }
