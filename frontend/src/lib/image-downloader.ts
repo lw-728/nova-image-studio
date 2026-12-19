@@ -1,4 +1,5 @@
 import { openImageDb, BLOBS_STORE } from '@/lib/image-db';
+import { mediaFetchUrl } from '@/lib/media-proxy';
 import { t } from '@/lib/i18n';
 
 const MAX_FALLBACK_STORE_SIZE = 50;
@@ -165,7 +166,7 @@ export async function fetchImageAsBlob(
     const idleTimeout = createIdleTimeout(controller);
     try {
       idleTimeout.reset();
-      const response = await fetch(url, { signal: controller.signal });
+      const response = await fetch(mediaFetchUrl(url), { signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       idleTimeout.reset();
       const blob = await readResponseAsBlob(response, progress => {

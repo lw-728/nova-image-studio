@@ -51,3 +51,12 @@ cd /opt/nova-image-studio
 docker build -t tianjiangqiji/nova-image-studio:latest .
 docker compose up -d --force-recreate
 ```
+
+## 图片直传上游 URL（不走服务器落盘/转发）
+
+- `.env` 开启 `NOVA_PASSTHROUGH_IMAGE_URLS=true`：上游返回 `url` 时，任务结果直接保留上游 CDN 绝对地址，不再下载到本机磁盘、不再由本机转发；浏览器 `<img>` 直连上游渲染。
+- 若上游返回 `b64_json`（没有 URL），仍按原逻辑落盘到 `data/nova-images/`（12 小时 TTL）。
+- 前端 `frontend/src/lib/workspace-task-service.ts`：`URL:https://...` 结果不再自动塞进 IndexedDB，避免生成即触发整图下载。
+- 需要“读取图片字节”的操作（下载、复制、画布、GIF、Agent 参考图、手工缓存到本地）由 `frontend/src/lib/media-proxy.ts` 改走同源 `/media-proxy`，nginx 只允许 `*.ai728.cloud` 与 `api.aikun.chat`，并缓存 14 天 / 上限 512MB（`/var/cache/nginx/media_proxy`）。
+- 普通展示不经过 `/media-proxy`，因此不消耗本机出口流量与磁盘；上游链接若过期，浏览器本地缓存/已点“重新下载”的 IndexedDB 副本仍可显示。
+- 新增的环境变量：`NOVA_PASSTHROUGH_IMAGE_URLS`（布尔，默认 `false`，默认行为与上游一致）。

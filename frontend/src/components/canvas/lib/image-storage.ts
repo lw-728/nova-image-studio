@@ -4,6 +4,7 @@ import localforage from "localforage";
 
 import { nanoid } from "nanoid";
 import { readImageMeta } from "./image-utils";
+import { mediaFetchUrl } from "@/lib/media-proxy";
 import { t } from "@/lib/i18n";
 
 export type UploadedImage = {
@@ -20,7 +21,7 @@ const objectUrls = new Map<string, string>();
 
 /** 本地存储图片 blob（命名沿用 uploadImage，但全程纯前端 IndexedDB，不上传服务端）。 */
 export async function uploadImage(input: string | Blob): Promise<UploadedImage> {
-  const blob = typeof input === "string" ? await (await fetch(input)).blob() : input;
+  const blob = typeof input === "string" ? await (await fetch(mediaFetchUrl(input))).blob() : input;
   const storageKey = `image:${nanoid()}`;
   await store.setItem(storageKey, blob);
   const url = URL.createObjectURL(blob);
@@ -62,7 +63,7 @@ export async function imageToDataUrl(image: { url?: string; dataUrl?: string; st
   if (url.startsWith("data:")) return url;
   // blob: URL 可能已失效（刷新后），尝试 fetch
   try {
-    const response = await fetch(url);
+    const response = await fetch(mediaFetchUrl(url));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return blobToDataUrl(await response.blob());
   } catch {

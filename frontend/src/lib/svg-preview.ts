@@ -7,6 +7,7 @@
  * 净化 → 交给 viewer 内联渲染。
  */
 
+import { mediaFetchUrl } from '@/lib/media-proxy';
 import { t } from './i18n';
 
 /** 矢量预览允许的放大上限；位图仍沿用原来的 10 倍上限。 */
@@ -265,7 +266,7 @@ function looksLikeSvgUrl(url: string): boolean {
 
 async function fetchSvgText(url: string): Promise<string | null> {
   try {
-    const response = await fetch(url);
+    const response = await fetch(mediaFetchUrl(url));
     if (!response.ok) return null;
     const blob = await response.blob();
     const declaredSvg = isSvgMimeType(blob.type) || isSvgMimeType(response.headers.get('content-type'));

@@ -6,6 +6,7 @@ import { getImageSrc, type RefImageData } from '@/lib/job-store';
 import { getStoredBlob } from '@/lib/image-downloader';
 import { getOptimizationBadge, prepareUploadImage } from '@/lib/upload-image-cache';
 import { decodeSvgSourceValue, isLikelySvgMarkup } from '@/lib/svg-preview';
+import { mediaFetchUrl } from '@/lib/media-proxy';
 import { t } from '@/lib/i18n';
 
 export interface ImageActionPayload {
@@ -217,7 +218,7 @@ async function resolveStoredRefToBlob(payload: ImageActionPayload): Promise<Blob
   const src = stripImageRef(ref.imageRef);
   if (src.startsWith('data:')) return dataUrlToBlob(src);
   if (src) {
-    const response = await fetch(src);
+    const response = await fetch(mediaFetchUrl(src));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.blob();
   }
@@ -242,7 +243,7 @@ async function resolveImagePayloadToBlobRaw(payload: ImageActionPayload): Promis
     if (payload.src.startsWith('data:')) return dataUrlToBlob(payload.src);
     const src = stripImageRef(payload.src);
     if (src.startsWith('data:')) return dataUrlToBlob(src);
-    const response = await fetch(src);
+    const response = await fetch(mediaFetchUrl(src));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.blob();
   }

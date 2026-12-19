@@ -188,6 +188,26 @@ export async function finalizeCompletedServerTask(
   const images = task.result?.images || [];
 
   if (task.status === 'completed' && images.length > 0) {
+    // 上游直传绝对 URL：保留为远端引用由 <img> 直接渲染，不自动下载/占用服务器带宽；
+    // 需要本地缓存时由用户点击「重新下载」经同源 /media-proxy 存入 IndexedDB。
+    const allExternalRemote = images.every(img => /^URL:https?:\/\//i.test(img));
+    if (allExternalRemote) {
+      const finalJob: StoredJob = {
+        ...job,
+        status: 'completed',
+        images,
+        imageData: images[0],
+        warning: task.warning,
+        serverTaskAcked: true,
+        imageDownloadProgress: undefined,
+      };
+      await actions.completeJob(job.id, finalJob);
+      if (job.serverTaskId) {
+        await ackNovaTask(job.serverTaskId);
+      }
+      return;
+    }
+
     const hasUrlImages = images.some(img => img.startsWith('URL:'));
 
     if (!hasUrlImages) {

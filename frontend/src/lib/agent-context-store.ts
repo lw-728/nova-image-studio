@@ -13,6 +13,7 @@ import {
   deleteUnreferencedAgentBlobs,
 } from '@/lib/image-downloader';
 import { normalizeProductKey } from '@/lib/agent-chat-config';
+import { mediaFetchUrl } from '@/lib/media-proxy';
 import { t } from '@/lib/i18n';
 import { listAgentSessions } from '@/lib/agent-sessions';
 import type { AgentMessage, AgentImageRecord, AgentProposal } from '@/lib/agent-chat-config';
@@ -827,7 +828,7 @@ export async function getAgentImageBase64(
   const record = sessionData.images.find(r => r.imgId === imgId);
   if (record?.remoteUrl) {
     try {
-      const response = await fetch(record.remoteUrl);
+      const response = await fetch(mediaFetchUrl(record.remoteUrl));
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }

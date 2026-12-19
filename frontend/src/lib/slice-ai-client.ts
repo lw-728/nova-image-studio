@@ -25,6 +25,7 @@ import {
   sanitizeGeneratedSvg,
   SvgValidationError,
 } from '@/lib/slice-vectorize';
+import { mediaFetchUrl } from '@/lib/media-proxy';
 import { t } from './i18n';
 
 /** 图片编辑代理端点。凭据走自定义头，body 是原样透传的 multipart。 */
@@ -830,7 +831,7 @@ export async function readImageResponse(response: Response): Promise<Blob> {
 
   const remoteUrl = firstString(item?.url, item?.image_url);
   if (remoteUrl) {
-    const remote = await fetch(remoteUrl);
+    const remote = await fetch(mediaFetchUrl(remoteUrl));
     if (!remote.ok) {
       throw new Error(t('slice.errors.imageEditFetchFailed', { status: remote.status, statusText: remote.statusText }));
     }

@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { GenerationConfirmDialog, type GenerationConfirmation } from "@/components/workspace/dialogs/GenerationConfirmDialog";
 import { AgentAssetPickerDialog, AgentTextAssetPickerDialog } from "@/components/agent/AgentAssetPickerDialog";
+import { mediaFetchUrl } from "@/lib/media-proxy";
 import { addImageAsset, addTextAsset, getAssetBlob, type ImageAsset, type TextAsset } from "@/lib/asset-store";
 import { InfiniteCanvas } from "./components/infinite-canvas";
 import { CanvasNode, type ResizeCorner } from "./components/canvas-node";
@@ -336,7 +337,7 @@ function storedToMetadata(stored: UploadedImage | CanvasGeneratedImage, extra?: 
 
 async function importPromptGalleryImage(url: string, promptContent: string) {
   try {
-    const response = await fetch(url);
+    const response = await fetch(mediaFetchUrl(url));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const blob = await response.blob();
     const stored = await uploadImage(blob);
@@ -1291,7 +1292,7 @@ export function CanvasEditor({ projectId, onBack, onRequireApiKey, showToast, sh
         let blob: Blob | null = key ? await getImageBlob(key) : null;
         if (!blob) {
           const url = nodeImageUrl(node);
-          if (url) blob = await (await fetch(url)).blob();
+          if (url) blob = await (await fetch(mediaFetchUrl(url))).blob();
         }
         if (!blob) {
           showToast(tr("canvas.cannotReadImage"), "error");

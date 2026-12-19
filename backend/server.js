@@ -1418,6 +1418,21 @@ function drainQueue() {
   }
 }
 
+
+function isPassthroughImageUrlEnabled() {
+  return /^(1|true|yes|on)$/i.test(String(getRuntimeEnv().NOVA_PASSTHROUGH_IMAGE_URLS || '').trim());
+}
+
+function guessImageMimeFromUrl(imageUrl) {
+  try {
+    const ext = path.extname(new URL(imageUrl).pathname).toLowerCase();
+    const map = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.avif': 'image/avif' };
+    return map[ext] || 'image/png';
+  } catch {
+    return 'image/png';
+  }
+}
+
 async function generateSingleImage(apiKey, request, taskId, index) {
   let stage = '生成请求';
   try {
@@ -1434,9 +1449,14 @@ async function generateSingleImage(apiKey, request, taskId, index) {
       const img = expanded[subIdx];
       let result;
       if (img.startsWith('URL:')) {
-        stage = '结果下载';
         const remoteUrl = img.substring(4);
-        result = await downloadUrlToDisk(taskId, index, subIdx, remoteUrl);
+        if (isPassthroughImageUrlEnabled() && /^https?:\/\//i.test(remoteUrl)) {
+          // 直传上游 CDN 地址：不落本机磁盘、不经本机转发，由浏览器直接渲染
+          result = { httpUrl: remoteUrl, mimeType: guessImageMimeFromUrl(remoteUrl) };
+        } else {
+          stage = '结果下载';
+          result = await downloadUrlToDisk(taskId, index, subIdx, remoteUrl);
+        }
       } else {
         stage = '结果保存';
         const { bytes, mimeType } = decodeImagePayload(img);
