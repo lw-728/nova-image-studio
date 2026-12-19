@@ -63,53 +63,6 @@ npm run dev
 
 </details>
 
-## ❤️ 赞助与支持
-
-> 想出现在这里？[提交 Issue 联系我们](https://github.com/tianjiangqiji/nova-image-studio/issues)
-
-<table width="100%">
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://88api.net/register?aff=90gU" target="_blank" rel="noopener noreferrer"><img src="docs/images/88api-logo.jpg" alt="88API 聚合平台" width="160"></a>
-    </td>
-    <td valign="middle">
-      香港企业运营的一站式多模型 API 平台，统一接入文本、图片、语音与视频模型，提供高质量 DeepSeek 算力。<br>
-      <a href="https://88api.net" target="_blank" rel="noopener noreferrer">官网</a> · <a href="https://api.88api.net" target="_blank" rel="noopener noreferrer">API 请求地址</a> · <a href="https://88api.net/register?aff=90gU" target="_blank" rel="noopener noreferrer"><b>专属注册赠送额度 →</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link" target="_blank" rel="noopener noreferrer"><img src="docs/images/infistar-banner.png" alt="Nova Studio × Infistar 无限星河AI" width="160"></a>
-    </td>
-    <td valign="middle">
-      <a href="https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link" target="_blank" rel="noopener noreferrer"><b>Infistar 无限星河AI</b></a><br>
-      一个 Key 调用 Claude、GPT、Gemini、Grok、DeepSeek 等 200+ 模型，覆盖 16 个品牌，低至官方 0.1 折，上千线路安全冗余自动切换。<br>
-      <a href="https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link" target="_blank" rel="noopener noreferrer"><b>Nova Studio 用户注册送 ¥5 →</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/orcarouter-logo-wide-dark.png"><img src="docs/images/orcarouter-logo-wide.png" alt="OrcaRouter · 200+ 模型统一接入" width="160"></picture></a>
-    </td>
-    <td valign="middle">
-      多模型 API 路由网关，聚合 200+ 模型，提供智能路由与免费模型池，支持 OpenAI 兼容接入。通过推荐链接注册可支持项目持续维护。<br>
-      <a href="https://www.orcarouter.ai/models" target="_blank" rel="noopener noreferrer">模型目录</a> · <a href="https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71" target="_blank" rel="noopener noreferrer"><b>推荐注册 / 获取 Key →</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2"><hr></td>
-  </tr>
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://mozhenzhen.com/go/nova-image-studio" target="_blank" rel="noopener noreferrer"><img src="docs/images/mozhenzhen-logo.png" alt="模真真 Mozhenzhen · 渠道评分中心" width="160"></a>
-    </td>
-    <td valign="middle">
-      合作推荐 · 模真真 —— 买 AI 别花冤枉钱，买前先查价格、真假与口碑：2000+ 模型 · 35 万+ 渠道同台比价，5000+ 中转站验真，1200+ 号商可查价，免费额度每日更新。全部免费，排名只看数据，模真真自己不卖任何 AI 服务。<br>
-      <a href="https://mozhenzhen.com/go/nova-image-studio" target="_blank" rel="noopener noreferrer"><b>先去模真真查一查 →</b></a>
-    </td>
-  </tr>
-</table>
-
 ---
 
 <a id="tour"></a>
@@ -707,24 +660,6 @@ NOVA_ACCEPT_NEW_TASKS=false
 
 感谢 [Linux.do](https://linux.do/) 社区的支持。
 
----
-
-## ☕ 赞助支持
-<div align="center">
-
-如果这个项目对你有帮助，欢迎通过爱发电赞助支持，你的每一份鼓励都是持续更新的动力！
-
-<br>
-<br>
-
-<a href="https://www.ifdian.net/a/skyjee">
-  <img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%B5%9E%E5%8A%A9%E4%BD%9C%E8%80%85-946ce6?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyMS4zNWwtMS40NS0xLjMyQzUuNCAxNS4zNiAyIDEyLjI4IDIgOC41IDIgNS40MiA0LjQyIDMgNy41IDNjMS43NCAwIDMuNDEuODEgNC41IDIuMDlDMTMuMDkgMy44MSAxNC43NiAzIDE2LjUgMyAxOS41OCAzIDIyIDUuNDIgMjIgOC41YzAgMy43OC0zLjQgNi44Ni04LjU1IDExLjU0TDEyIDIxLjM1eiIvPjwvc3ZnPg==&logoColor=white" alt="爱发电赞助" />
-</a>
-
-<br>
-<br>
-
-</div>
 ---
 
 ## 📬 联系方式

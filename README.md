@@ -65,53 +65,6 @@ The plugin protocol guides are in Chinese.
 
 </details>
 
-## ❤️ Sponsors & Supporters
-
-> Want to appear here? [Open an issue to reach us](https://github.com/tianjiangqiji/nova-image-studio/issues)
-
-<table width="100%">
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://88api.net/register?aff=90gU" target="_blank" rel="noopener noreferrer"><img src="docs/images/88api-logo.jpg" alt="88API 聚合平台" width="160"></a>
-    </td>
-    <td valign="middle">
-      An all-in-one multi-model API platform operated by a Hong Kong company, with unified text, image, speech and video APIs and high-quality DeepSeek compute.<br>
-      <a href="https://88api.net" target="_blank" rel="noopener noreferrer">Website</a> · <a href="https://api.88api.net" target="_blank" rel="noopener noreferrer">API Base URL</a> · <a href="https://88api.net/register?aff=90gU" target="_blank" rel="noopener noreferrer"><b>Sign up for exclusive bonus credit →</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link" target="_blank" rel="noopener noreferrer"><img src="docs/images/infistar-banner.png" alt="Nova Studio × Infistar 无限星河AI" width="160"></a>
-    </td>
-    <td valign="middle">
-      <a href="https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link" target="_blank" rel="noopener noreferrer"><b>Infistar 无限星河AI</b></a><br>
-      One key for 200+ models across 16 brands, including Claude, GPT, Gemini, Grok and DeepSeek, with pricing as low as 1% of official rates and thousands of routes with automatic failover.<br>
-      <a href="https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link" target="_blank" rel="noopener noreferrer"><b>Nova Studio users get ¥5 free credit on registration →</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/orcarouter-logo-wide-dark.png"><img src="docs/images/orcarouter-logo-wide.png" alt="OrcaRouter · 200+ models, one API key" width="160"></picture></a>
-    </td>
-    <td valign="middle">
-      A multi-model API gateway with 200+ models, intelligent routing, free model pools and OpenAI-compatible access. Register through the referral link to support continued project maintenance.<br>
-      <a href="https://www.orcarouter.ai/models" target="_blank" rel="noopener noreferrer">Model Catalog</a> · <a href="https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71" target="_blank" rel="noopener noreferrer"><b>Referral sign-up / Get a Key →</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2"><hr></td>
-  </tr>
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://mozhenzhen.com/go/nova-image-studio" target="_blank" rel="noopener noreferrer"><img src="docs/images/mozhenzhen-logo.png" alt="Mozhenzhen 模真真 · Channel Ratings" width="160"></a>
-    </td>
-    <td valign="middle">
-      Partner Pick · Mozhenzhen — before you buy AI, check price, authenticity and reviews: 2000+ models · 350K+ channels compared, 5000+ relays verified, 1200+ sellers ranked, free credit updated daily. Always free and data-driven; Mozhenzhen sells no AI service.<br>
-      <a href="https://mozhenzhen.com/go/nova-image-studio" target="_blank" rel="noopener noreferrer"><b>Check before you buy →</b></a>
-    </td>
-  </tr>
-</table>
-
 ---
 
 <a id="tour"></a>
@@ -763,26 +716,6 @@ The UI design mode (image slicing) draws on [image-to-slice](https://github.com/
 Local SVG vectorization uses [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs).
 
 Thanks to the [Linux.do](https://linux.do/) community for their support.
-
----
-
-## ☕ Sponsorship
-
-<div align="center">
-
-If this project helps you, sponsoring on Afdian keeps it moving — every bit of encouragement counts.
-
-<br>
-<br>
-
-<a href="https://www.ifdian.net/a/skyjee">
-  <img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%B5%9E%E5%8A%A9%E4%BD%9C%E8%80%85-946ce6?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyMS4zNWwtMS40NS0xLjMyQzUuNCAxNS4zNiAyIDEyLjI4IDIgOC41IDIgNS40MiA0LjQyIDMgNy41IDNjMS43NCAwIDMuNDEuODEgNC41IDIuMDlDMTMuMDkgMy44MSAxNC43NiAzIDE2LjUgMyAxOS41OCAzIDIyIDUuNDIgMjIgOC41YzAgMy43OC0zLjQgNi44Ni04LjU1IDExLjU0TDEyIDIxLjM1eiIvPjwvc3ZnPg==&logoColor=white" alt="Sponsor on Afdian" />
-</a>
-
-<br>
-<br>
-
-</div>
 
 ---
 
